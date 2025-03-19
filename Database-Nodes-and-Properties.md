@@ -45,7 +45,26 @@ Represents a genetic variant from the panel used to create the ProHap database
 ### Haplotype
 A unique combination of variants observed in the ProHap database. This node does not carry any data - information on the haplotype (e.g., order of variants, variant consequences, etc.) is contained in the edges and neighboring nodes.
 
+### Proteoform
+A unique protein sequence encoded by a transcript and a haplotype. Canonical proteoforms do not have an edge to a haplotype node.
+* `id`: Artificial identifier (string)
+* `sequence`: Full sequence of the protein (string)
+* `length`: Length of the protein sequence (string)
+* `cDNA_changes`: Changes in the cDNA sequence, delimited by semicolon, in the order matching the order of variant nodes connected to the corresponding haplotype (string, '-' for canonical proteoform)
+* `protein_changes`: Changes in the protein sequence, delimited by semicolon, in the order matching the order of variant nodes connected to the corresponding haplotype (string, '-' for canonical proteoform)
+* `reading_frame`: Reading frame used for the translation of the protein (integer: 0, 1, or 2; -1 for canonical proteoforms)
+* `splice_sites_affected`: Index of the splice sites affected by variants (array of integers; '-' if none affected)
+* `start_aa`: Position of the initial M residue in the sequence (if greater than 0, the translation of the 5' UTR is included) (integer)
+* `start_lost`: Has the start codon been altered by a variant (boolean, 0 or 1)
 
+### Peptide
+Peptide sequence that has been matched to at least one spectrum in this database.
+* `id`: Artificial peptide identifier (string)
+* `sequence`: Peptide sequence without modifications (string)
+* `length`: Length of the peptide sequence (integer)
+* `pep_class_1`: Classification of the peptide per covered variation (e.g., "canonical", "single-variant", see [this paper](https://doi.org/10.1093/gigascience/giad093) for details) (string)
+* `pep_class_2`: Classification based on the uniqueness of mapping to protein sequences (e.g., "protein-specific", "multi-gene", see [this paper](https://doi.org/10.1093/gigascience/giad093) for details) (string)
+* `pep_changes`: Changes in the peptide sequence due to variation, delimited by semicolon (string, '-' for canonical peptides)
 
 # Relationships
 
@@ -71,6 +90,24 @@ A unique combination of variants observed in the ProHap database. This node does
     - _*\_after\_fs_: variant type as above, but occurring downstream of a frameshift
 
 ### (Haplotype)--[HAPLO_FORM_OF]--(Transcript)
-* `frequency`: Frequency of the proteoform encoded by the given haplotype and the given transcript (see explainer below)
+* `frequency`: Frequency of the proteoform encoded by the given haplotype and the given transcript (see explainer below) (float)
 
 ![Database diagram](https://github.com/ProGenNo/ProHap_Graph/blob/c0cb7d5adcb64e358e576006d58bbbe771867553/docs/ProHap_Frequency_explainer.svg)
+
+### (Proteoform)--[ENCODED_BY_HAPLOTYPE]--(Haplotype)
+* This edge has no properties
+
+### (Proteoform)--[ENCODED_BY_TRANSCRIPT]--(Transcript)
+* This edge has no properties
+
+### (Peptide)--[MAPS_TO]--(Proteoform)
+* `position`: Position of the first residue of this peptide within the proteoform sequence, indexed from 0 (integer)
+* `matching_variants`: Indexes of variants in the proteoform that map to the peptide (array of integers, '-' for canonical peptides)
+
+### (Peptide)--[MATCHED_TO]--(Spectrum)
+Properties of this edhge may vary based on the current implementation, and which quality measures are used
+* `id`: Identifier of the peptide-spectrum match (string)
+* `posterior_error_probability`: PEP of the match (float)
+* `q_value`: Q value of the match (lowest FDR threshold at which this PSM would still pass) (float)
+* `rt_Abs_error`: Difference between the predicted and observed retention time (float)
+* `USI`: The Universal Spectrum Identifier (string)
