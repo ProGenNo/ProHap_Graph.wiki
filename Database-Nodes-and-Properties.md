@@ -1,5 +1,7 @@
 Welcome to the ProHap Graph wiki! This page will detail all the properties of the elements (nodes and relationships) in the graph.
 
+# Nodes
+
 ### Gene
 Represents the gene record as retrieved from Ensembl.
 * `id`: Gene identifier in Ensembl (string)
@@ -26,17 +28,16 @@ Represents the transcript record as retrieved from Ensembl
 * `MANE_select`: Is the transcript labelled as [MANE Select](https://www.ncbi.nlm.nih.gov/refseq/MANE/) (boolean, 1 or 0)
 * `Ensembl_canonical`: Is the transcript labelled as [Ensembl Canonical](https://mart.ensembl.org/info/genome/genebuild/canonical.html) (boolean, 1 or 0)
 
-Relationships:
-
-(Transcript)--[TRANSCRIPT_OF]--(Gene)
-* This edge has no properties
-
-(Transcript)--[INCLUDES_EXON]--(Exon)
-* `exon_number`: Order of the corresponding exon in the transcript (integer)
-
 ### Exon
 Represents the Exon record as retrieved from Ensembl
 * `id`: Exon identifier in Ensembl (string)
 * `bp_from`: Position of the first base on the chromosome (integer)
 * `bp_to`: Position of the last base on the chromosome (integer)
 
+# Relationships
+
+### (Transcript)--[TRANSCRIPT_OF]--(Gene)
+* This edge has no properties
+
+### (Transcript)--[INCLUDES_EXON]--(Exon)
+* `exon_number`: Order of the corresponding exon in the transcript (integer)
