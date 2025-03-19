@@ -66,6 +66,27 @@ Peptide sequence that has been matched to at least one spectrum in this database
 * `pep_class_2`: Classification based on the uniqueness of mapping to protein sequences (e.g., "protein-specific", "multi-gene", see [this paper](https://doi.org/10.1093/gigascience/giad093) for details) (string)
 * `pep_changes`: Changes in the peptide sequence due to variation, delimited by semicolon (string, '-' for canonical peptides)
 
+### Spectrum
+A mass spectrum that has been matched to a peptide
+* `id`: Artificial identifier (string)
+* `fraction_id`: Name of the raw file containing the spectrum (string)
+* `title`: Title of the spectrum within the raw file (string)
+* `precursor_intensity`: Intensity value of the precursor (float, -1 if unknown)
+* `precursor_mz`: M/Z value of the precursor (float, -1 if unknown)
+* `retention_time`: Chromatographic retention time of the precursor (float, -1 if unknown)
+* `frag_technique`: Fragmention used in the experiment (e.g., HCD, CID) (string)
+* `spectrometer`: Name of the instrument used in the experiment (string)
+* `proteases`: Name of the proteases used (string)
+
+### Sample 
+Biological sample from which spectra have been measured
+* `id`: Sample identifier as per the SDRF file (string)
+* `individual_age`: Age of the donor (integer)
+* `individual_seq`: Sex of the donor (string)
+* `phenotype`: Description of the donor's phenotype (string)
+* `tissue_name`: Tissue the sample was taken from (string)
+* `pride_project_accession`: Identifier of the project in the PRIDE database (string)
+
 # Relationships
 
 ### (Transcript)--[TRANSCRIPT_OF]--(Gene)
@@ -111,3 +132,6 @@ Properties of this edhge may vary based on the current implementation, and which
 * `q_value`: Q value of the match (lowest FDR threshold at which this PSM would still pass) (float)
 * `rt_Abs_error`: Difference between the predicted and observed retention time (float)
 * `USI`: The Universal Spectrum Identifier (string)
+
+### (Spectrum)--[MEASURED_FROM]--(Sample)
+* This edge has no properties
