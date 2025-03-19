@@ -72,3 +72,5 @@ A unique combination of variants observed in the ProHap database. This node does
 
 ### (Haplotype)--[HAPLO_FORM_OF]--(Transcript)
 * `frequency`: Frequency of the proteoform encoded by the given haplotype and the given transcript (see explainer below)
+
+![Database diagram](https://github.com/ProGenNo/ProHap_Graph/blob/b2bd56ebbd1e5fa45840a97cf4abf814db323d3b/docs/ProHap_Frequency_explainer.svg)
