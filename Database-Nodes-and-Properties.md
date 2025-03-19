@@ -34,6 +34,19 @@ Represents the Exon record as retrieved from Ensembl
 * `bp_from`: Position of the first base on the chromosome (integer)
 * `bp_to`: Position of the last base on the chromosome (integer)
 
+### Variant
+Represents a genetic variant from the panel used to create the ProHap database
+* `id`: Identifier of the variant in the format _chromosome:position:ref>alt_ (string)
+* `location`: Position of the first base of the variant locus on the chromosome (integer)
+* `ref`: Reference allele sequence (string)
+* `alt`: Alternative allele sequence (string)
+* `overlapping_peptide`: A peptide encoded by the alternative allele is matched to a spectrum in the database (boolean)
+
+### Haplotype
+A unique combination of variants observed in the ProHap database. This node does not carry any data - information on the haplotype (e.g., order of variants, variant consequences, etc.) is contained in the edges and neighboring nodes.
+
+
+
 # Relationships
 
 ### (Transcript)--[TRANSCRIPT_OF]--(Gene)
@@ -41,3 +54,21 @@ Represents the Exon record as retrieved from Ensembl
 
 ### (Transcript)--[INCLUDES_EXON]--(Exon)
 * `exon_number`: Order of the corresponding exon in the transcript (integer)
+
+### (Variant)--[VARIANT_MAPS_TO]--(Gene)
+* This edge has no properties
+
+### (Haplotype)--[INCLUDES_ALT_ALLELE]--(Variant)
+* `var_order`: Order of the variant in the haplotype, from 5'-most to 3'-most (integer)
+* `var_type`: Consequence of the variant within the protein haplotype, can have the following values
+    - _SAV_: single amino acid substitution
+    - _synonymous_: does not encode an amino acid change
+    - _stop\_lost_: SNP altering a stop codon
+    - _stop\_gained_: SNP introducing an early stop codon
+    - _frameshift_: variant introduces a frameshift
+    - _inframe\_indel_: in-frame insertion or deletion
+    - _splice\_variant_: variant occurring at a splice site
+    - _*\_after\_fs_: variant type as above, but occurring downstream of a frameshift
+
+### (Haplotype)--[HAPLO_FORM_OF]--(Transcript)
+* `frequency`: Frequency of the proteoform encoded by the given haplotype and the given transcript (see explainer below)
